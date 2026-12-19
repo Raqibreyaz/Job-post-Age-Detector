@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "JobAge — Exact Job Post Timestamp Tracker",
+  "version": "1.0.0",
+  "description": "Displays the exact posted date, time, and repost status across LinkedIn, Naukri, Workday, Greenhouse, Lever, Ashby, SmartRecruiters, and career sites.",
+  "permissions": ["storage", "activeTab"],
+  "action": {
+    "default_title": "JobAge Settings",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle",
+      "world": "ISOLATED",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

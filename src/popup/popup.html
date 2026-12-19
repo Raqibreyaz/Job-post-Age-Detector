@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobAge Settings</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="ja-popup">
+      <header class="ja-header">
+        <div class="ja-brand">
+          <span class="ja-logo" aria-hidden="true">⏱</span>
+          <div>
+            <h1 class="ja-title">JobAge</h1>
+            <p class="ja-subtitle">Exact post timestamp tracker</p>
+          </div>
+        </div>
+        <label class="ja-switch" title="Enable or disable JobAge">
+          <input id="enabledToggle" type="checkbox" />
+          <span class="ja-slider"></span>
+        </label>
+      </header>
+
+      <section class="ja-status-card" id="statusCard">
+        <div class="ja-status-head">
+          <span class="ja-status-dot" id="statusDot"></span>
+          <span class="ja-status-label" id="statusLabel">Checking active tab…</span>
+          <span class="ja-chip" id="statusPlatform" hidden></span>
+        </div>
+        <p class="ja-status-detail" id="statusDetail">
+          Open a job posting to inspect exact timestamps.
+        </p>
+        <div class="ja-status-meta" id="statusMeta" hidden>
+          <span id="statusSource"></span>
+          <span id="statusCount"></span>
+        </div>
+      </section>
+
+      <section class="ja-section">
+        <h2 class="ja-section-title">Freshness Thresholds</h2>
+        <div class="ja-grid">
+          <label class="ja-field">
+            <span class="ja-field-label">
+              <span class="ja-tier-dot ja-tier-fresh"></span>
+              Fresh (≤ days)
+            </span>
+            <input
+              id="freshMaxDays"
+              class="ja-input"
+              type="number"
+              min="0"
+              max="365"
+              step="1"
+            />
+          </label>
+          <label class="ja-field">
+            <span class="ja-field-label">
+              <span class="ja-tier-dot ja-tier-stale"></span>
+              Stale / Skip (&gt; days)
+            </span>
+            <input
+              id="staleMinDays"
+              class="ja-input"
+              type="number"
+              min="1"
+              max="365"
+              step="1"
+            />
+          </label>
+        </div>
+        <p class="ja-hint" id="thresholdHint">
+          Aging (yellow) applies between 4 and 10 days.
+        </p>
+      </section>
+
+      <section class="ja-section">
+        <h2 class="ja-section-title">Display Options</h2>
+        <label class="ja-toggle-row">
+          <div>
+            <span class="ja-row-title">Auto-dim stale job cards</span>
+            <span class="ja-row-desc">Lower opacity (45%) on old search results</span>
+          </div>
+          <span class="ja-switch ja-switch--sm">
+            <input id="autoDimToggle" type="checkbox" />
+            <span class="ja-slider"></span>
+          </span>
+        </label>
+
+        <label class="ja-toggle-row">
+          <div>
+            <span class="ja-row-title">Floating fallback badge</span>
+            <span class="ja-row-desc">Show bottom-right pill on generic career pages</span>
+          </div>
+          <span class="ja-switch ja-switch--sm">
+            <input id="floatingToggle" type="checkbox" />
+            <span class="ja-slider"></span>
+          </span>
+        </label>
+      </section>
+
+      <footer class="ja-footer">
+        <span class="ja-privacy">100% local • passive interception</span>
+        <button id="resetBtn" class="ja-reset-btn" type="button">Reset defaults</button>
+      </footer>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

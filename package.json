@@ -1,0 +1,20 @@
+{
+  "name": "jobage-extension",
+  "version": "1.0.0",
+  "description": "Exact job post timestamp and repost tracker for LinkedIn, Naukri, Workday, Greenhouse, Lever, Ashby, SmartRecruiters, and JSON-LD career pages.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build.mjs --watch",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}
